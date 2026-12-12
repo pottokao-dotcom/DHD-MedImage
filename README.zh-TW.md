@@ -50,7 +50,7 @@ flowchart LR
 | **PE 與 TE 關係** | 外接另一個 API / LLM 改寫，再塞進不認識專業術語的 TE，資訊在交接處嚴重流失 | **設計為一顆 GGUF 雙頭共用**，PE 寫出的術語與左右側別由同一顆模型編碼。v0.91 的 ComfyUI workflow 只有 TE 這一頭 |
 | **16 GB 顯卡可用性** | 把 26B LLM 整顆放上顯卡放不下（光 Q4 GGUF 就 17.0 GB） | **同卡常駐**：PolyStrata 把 3,840 個 MoE 專家中的 930 個放在顯卡上（約 7.2 GB）、其餘放系統記憶體；文字模型與 mxfp8 DiT 同時常駐，`768×768` 時整卡峰值 15.3／16.3 GB（第 5.1 節） |
 | **DiT 佈署與速度** | 要掛 Base + Fast LoRA + 風格 LoRA + 外掛投影檔，還要跑 28–50 步 CFG×2 | **兩個檔**：一個融合的 mxfp8 DiT（8 步加速＋醫療權重）與一個入口層檔，外加一個小的修補節點；**8 步、`cfg=1.0`、第二張起約 2.8 秒／張** |
-| **生態擴充性** | 換模型就得整套重寫推論框架 | `ComfyUI-DualHeadDragon` 節點 repo；`med-v091` 分支（尚未合併）加入 MedGemma 2 用的 PolyStrata 編碼節點與 DHD Med 模型修補節點 |
+| **生態擴充性** | 換模型就得整套重寫推論框架 | `ComfyUI-DualHead-Dragon` 節點 repo；`med-v091` 分支（尚未合併）加入 MedGemma 2 用的 PolyStrata 編碼節點與 DHD Med 模型修補節點 |
 
 ### 為什麼這套架構適合「醫療等高專業領域」？
 

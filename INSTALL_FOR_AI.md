@@ -30,7 +30,7 @@ python3 --version
 ## Step 2: Install the node and its text-model backend
 
 1. **Locate or install ComfyUI** (`COMFY_DIR`, e.g. `~/ComfyUI`).
-2. **Install `ComfyUI-DualHeadDragon`, branch `med-v091`** into `$COMFY_DIR/custom_nodes/`. The branch is not yet merged into the repository's main branch.
+2. **Install `ComfyUI-DualHead-Dragon`, branch `med-v091`** into `$COMFY_DIR/custom_nodes/`. The branch is not yet merged into the repository's main branch.
    ```bash
    cd "$COMFY_DIR/custom_nodes"
    git clone -b med-v091 https://github.com/pottokao-dotcom/ComfyUI-DualHead-Dragon ComfyUI-DualHeadDragon

@@ -50,7 +50,7 @@ flowchart LR
 | **PE–TE relationship** | An external API / LLM rewrites the prompt, which is then fed to a TE that does not know the technical terms; much information is lost at the hand-off | **Designed for one GGUF shared by both heads**, so the terms and laterality the PE writes are encoded by the same model. In v0.91 only the TE head is in the ComfyUI workflow |
 | **Usability on a 16 GB GPU** | Loading a 26B LLM fully onto the GPU does not fit (the Q4 GGUF alone is 17.0 GB) | **Co-resident on one card**: PolyStrata keeps 930 of the 3,840 MoE experts on the GPU (~7.2 GB) and the rest in system RAM; text model and mxfp8 DiT stay loaded together, peak 15.3 of 16.3 GB at `768×768` (Section 5.1) |
 | **DiT deployment and speed** | Base + Fast LoRA + style LoRA + an add-on projection file must be loaded, and 28–50 steps with CFG×2 must be run | **Two files**: one merged mxfp8 DiT (8-step acceleration + medical weights) and one entry-layer file, plus a small patch node; **8 steps, `cfg=1.0`, about 2.8 s per image after the first** |
-| **Ecosystem extensibility** | Changing the model means rewriting the whole inference framework | The `ComfyUI-DualHeadDragon` node repo; the `med-v091` branch (public; not yet merged into `main`) adds the PolyStrata encode node for MedGemma 2 and the DHD Med model patch |
+| **Ecosystem extensibility** | Changing the model means rewriting the whole inference framework | The `ComfyUI-DualHead-Dragon` node repo; the `med-v091` branch (public; not yet merged into `main`) adds the PolyStrata encode node for MedGemma 2 and the DHD Med model patch |
 
 ### Why this architecture is suited to specialised fields such as medicine
 
