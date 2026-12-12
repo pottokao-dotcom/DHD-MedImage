@@ -1,0 +1,4 @@
+__pycache__/
+img/
+answers*.jsonl
+!eval/judge_calibration/reference_results/answers.jsonl

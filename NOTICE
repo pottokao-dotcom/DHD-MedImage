@@ -1,0 +1,49 @@
+Dual-Head Dragon Med (DHD-Med) v0.91 — Research Preview
+
+Licensing of this project
+-------------------------
+- Source code: Apache License, Version 2.0. See the file LICENSE.
+- Weights authored by this project (the entry / projection layer W_out, W_in,
+  and the medical weight delta inside the merged checkpoint): Creative Commons
+  Attribution-NonCommercial 4.0 International (CC BY-NC 4.0); commercial use
+  requires a separate written licence from the author. Third-party weights
+  inside the merged checkpoint keep their own licences (see (b) below).
+  This is an experimental, non-commercial release. See LICENSE-WEIGHTS.md.
+
+Not a medical device. For research, education and red-team stress testing
+only; not for clinical diagnosis, treatment or any medical decision.
+
+Upstream notices
+----------------
+
+(a) MedGemma 2 (Google)
+    MedGemma 2 is NOT included in or redistributed by this project. Running
+    the pipeline requires MedGemma 2, which each user must obtain and use
+    under Google's Health AI Developer Foundations Terms of Use:
+        https://developers.google.com/health-ai-developer-foundations/terms
+    including its prohibited-use policy and its restrictions on use as a
+    medical device. This project only reads MedGemma 2's hidden-layer
+    features at run time on the user's own copy.
+
+(b) Image-generation base model and 8-step acceleration weights
+    - Z-Image (Tongyi-MAI), https://huggingface.co/Tongyi-MAI/Z-Image ,
+      https://github.com/Tongyi-MAI/Z-Image . The model card of the copy used
+      to build this release declares "license: apache-2.0".
+      The merged checkpoint of this release contains Z-Image base weights.
+    - 8-step acceleration LoRA "Z-Image-Fun-Lora-Distill-8-Steps-2603"
+      (ComfyUI format), merged into the released checkpoint.
+      Published by Alibaba-PAI at
+      https://huggingface.co/alibaba-pai/Z-Image-Fun-Lora-Distill
+      (model card licence tag: apache-2.0; checked 2026-12-12).
+      Base model: Z-Image by Tongyi-MAI, https://huggingface.co/Tongyi-MAI/Z-Image
+      (model card licence tag: apache-2.0; checked 2026-12-12).
+
+(c) Training data
+    Training images come from NIH ChestX-ray14 (NIH Clinical Center),
+    LIDC-IDRI (The Cancer Imaging Archive, CC BY 3.0) and Wikimedia Commons
+    illustrations (public domain / CC0 / CC BY). Required statements,
+    citations and per-file credits are listed in ATTRIBUTION.md.
+
+(d) Run-time engine (not included)
+    PolyStrata, https://github.com/VecSzn/PolyStrata (MIT licence), is used to run
+    the language model. A small hidden-state dump addition to it is required (to be published separately).
