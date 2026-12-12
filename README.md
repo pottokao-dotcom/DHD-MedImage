@@ -1,6 +1,6 @@
 **English** | [繁體中文](README.zh-TW.md)
 
-# Dual-Head Dragon Med (DHD-Med) v0.91 — Research Preview
+# DHD-MedImage (Dual-Head Dragon MedImage) v0.91 — Research Preview
 
 Controllable chest X-ray generation for medical-AI red-teaming. Built with MedGemma 2 and Z-Image (8 steps, measured on a single 16 GB GPU).
 
@@ -14,9 +14,9 @@ Controllable chest X-ray generation for medical-AI red-teaming. Built with MedGe
 
 Sample sheet (real vs generated, same-seed left-effusion pairs, body habitus series):
 
-![DHD-Med v0.91 samples](assets/demo_cxr_v091.jpg)
+![DHD-MedImage v0.91 samples](assets/demo_cxr_v091.jpg)
 
-**Weights:** https://huggingface.co/pottokao/Dual-Head-Dragon-Med (merged 8-step DiT in mxfp8 and the entry layer). **Judge calibration kit:** https://github.com/pottokao-dotcom/CXR-JudgeCheck
+**Weights:** https://huggingface.co/pottokao/DHD-MedImage (merged 8-step DiT in mxfp8 and the entry layer). **Judge calibration kit:** https://github.com/pottokao-dotcom/CXR-JudgeCheck
 
 ## 1. Highlights (Why This Repo)
 - **8 steps on a single 16 GB consumer GPU (RTX 5070 Ti), no CFG (`cfg = 1.0`)**: We ship one 8-step DiT checkpoint that merges `Z-Image Base + LORA8 + u1250 + Medical LoRA` (medical weights in this release = `v9h_u100`, `768×768`), stored as **mxfp8**: `dhd_med_v091_8step_mxfp8.safetensors` (6.48 GB). Plain per-tensor fp8 was tested and visibly blurs the image, so mxfp8 is used. The entry / projection layer ships as a separate file, `medgemma2_proccoral_fullmed_v2.pt`. Measured in ComfyUI at `768×768`: about 2.8 s per image after the first (Section 5.1).

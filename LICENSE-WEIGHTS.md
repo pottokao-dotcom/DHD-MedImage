@@ -1,4 +1,4 @@
-# Weights licence — Dual-Head Dragon Med (DHD-Med) v0.91, experimental release
+# Weights licence — DHD-MedImage (Dual-Head Dragon MedImage) v0.91, experimental release
 
 This is an **experimental, non-commercial** release.
 

@@ -1,6 +1,6 @@
 # INSTALL_FOR_AI.md — Setup Guide for AI Coding Agents
 
-> **Purpose**: Give this file to an AI coding agent (Claude Code, Antigravity, Cursor, Codex, etc.) with the instruction: *"Follow `INSTALL_FOR_AI.md` to install and verify Dual-Head Dragon Med (DHD-Med) v0.91 in ComfyUI on this machine."*
+> **Purpose**: Give this file to an AI coding agent (Claude Code, Antigravity, Cursor, Codex, etc.) with the instruction: *"Follow `INSTALL_FOR_AI.md` to install and verify DHD-MedImage (Dual-Head Dragon MedImage) v0.91 in ComfyUI on this machine."*
 >
 > **Important policy**: This repository does **NOT** redistribute MedGemma 2. The agent must confirm that the user has accepted Google's Health AI Developer Foundations (HAI-DEF) Terms of Use before the user obtains the MedGemma 2 GGUF.
 >
@@ -55,8 +55,8 @@ Ask the user to confirm acceptance of the upstream terms, then place the files i
 | Component | Target directory | File name | Source | Shipped by this release? |
 | :--- | :--- | :--- | :--- | :---: |
 | **MedGemma 2 26B-A4B, Q4 GGUF (text model)** | `$COMFY_DIR/models/text_encoders/` | `medgemma-2-26B-A4B-it-UD-Q4_K_XL.gguf` (17.0 GB) | User obtains it under Google's HAI-DEF Terms. `TODO(owner): download URL.` | ❌ No |
-| **Entry / projection layer (`W_out`, `W_in`)** | `$COMFY_DIR/models/text_encoders/` | `medgemma2_proccoral_fullmed_v2.pt` | This release. Download: https://huggingface.co/pottokao/Dual-Head-Dragon-Med/resolve/main/medgemma2_proccoral_fullmed_v2.pt | ✅ Yes |
-| **Merged 8-step medical DiT, mxfp8** | `$COMFY_DIR/models/diffusion_models/` | `dhd_med_v091_8step_mxfp8.safetensors` (6.48 GB, 6,481,723,294 bytes) | This release. Download: https://huggingface.co/pottokao/Dual-Head-Dragon-Med/resolve/main/dhd_med_v091_8step_mxfp8.safetensors | ✅ Yes |
+| **Entry / projection layer (`W_out`, `W_in`)** | `$COMFY_DIR/models/text_encoders/` | `medgemma2_proccoral_fullmed_v2.pt` | This release. Download: https://huggingface.co/pottokao/DHD-MedImage/resolve/main/medgemma2_proccoral_fullmed_v2.pt | ✅ Yes |
+| **Merged 8-step medical DiT, mxfp8** | `$COMFY_DIR/models/diffusion_models/` | `dhd_med_v091_8step_mxfp8.safetensors` (6.48 GB, 6,481,723,294 bytes) | This release. Download: https://huggingface.co/pottokao/DHD-MedImage/resolve/main/dhd_med_v091_8step_mxfp8.safetensors | ✅ Yes |
 | **VAE** | `$COMFY_DIR/models/vae/` | `ae.safetensors` (FLUX / Z-Image 16-channel VAE) | `TODO(owner): download URL.` | ❌ No |
 
 Verify the DiT file:

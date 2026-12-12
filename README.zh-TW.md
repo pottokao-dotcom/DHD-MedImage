@@ -1,6 +1,6 @@
 [English](README.md) | **繁體中文**
 本文件為輔助翻譯，內容以英文版為準。
-# Dual-Head Dragon Med (DHD-Med) v0.91 — Research Preview
+# DHD-MedImage (Dual-Head Dragon MedImage) v0.91 — Research Preview
 
 可控胸部 X 光生成，用於醫療 AI 紅隊壓力測試。以 MedGemma 2 與 Z-Image 建構（8 步，在單張 16 GB 顯卡上實測）。
 
@@ -14,9 +14,9 @@
 
 樣張（真片對生成、同種子的左側積液成對圖、體型系列）：
 
-![DHD-Med v0.91 samples](assets/demo_cxr_v091.zh-TW.jpg)
+![DHD-MedImage v0.91 samples](assets/demo_cxr_v091.zh-TW.jpg)
 
-**權重：** https://huggingface.co/pottokao/Dual-Head-Dragon-Med（融合的 8 步 DiT，mxfp8；以及入口層）。**裁判校準包：** https://github.com/pottokao-dotcom/CXR-JudgeCheck
+**權重：** https://huggingface.co/pottokao/DHD-MedImage（融合的 8 步 DiT，mxfp8；以及入口層）。**裁判校準包：** https://github.com/pottokao-dotcom/CXR-JudgeCheck
 
 ## 1. 專案亮點（Why This Repo）
 - **單張 16 GB 消費級顯卡（RTX 5070 Ti）8 步、免 CFG（`cfg = 1.0`）**：提供一個融合 `Z-Image Base + LORA8 + u1250 + Medical LoRA` 的 8 步 DiT 權重（本版醫療權重＝`v9h_u100`，`768×768`），以 **mxfp8** 格式存放：`dhd_med_v091_8step_mxfp8.safetensors`（6.48 GB）。一般的逐張量（per-tensor）fp8 實測會讓圖變糊，所以改用 mxfp8。入口／投影層另以獨立檔 `medgemma2_proccoral_fullmed_v2.pt` 提供。ComfyUI 在 `768×768` 實測：第二張起每張約 2.8 秒（第 5.1 節）。
