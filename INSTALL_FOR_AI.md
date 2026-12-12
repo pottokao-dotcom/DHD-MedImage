@@ -36,9 +36,9 @@ python3 --version
    git clone -b med-v091 https://github.com/pottokao-dotcom/ComfyUI-DualHead-Dragon ComfyUI-DualHeadDragon
    ```
    The branch is public: `git clone -b med-v091 https://github.com/pottokao-dotcom/ComfyUI-DualHead-Dragon`. Then run `bash tools/poly_serve/install_polystrata.sh` inside the node folder (see `docs/MEDGEMMA2.md` there).
-   The branch has no requirements file; it uses the Python packages ComfyUI already installs (torch, numpy, safetensors). `TODO(owner): confirm on a clean ComfyUI install.`
+   The branch has no requirements file; it uses the Python packages ComfyUI already installs (torch, numpy, safetensors). (Not yet confirmed on a brand-new ComfyUI install.)
 3. **PolyStrata**: the encode node needs a built PolyStrata `dh-hidden-dump` tree and its `poly_tok` tokenizer tool.
-   PolyStrata: https://github.com/VecSzn/PolyStrata (MIT licence). The hidden-state dump tool used here is ONE extra commit on top of upstream `main`; it is shipped in this release as `patches/0001-dh-hidden-dump.patch`. Apply it to PolyStrata at upstream commit `0d73bb294` (the combination tested for this release): `git clone https://github.com/VecSzn/PolyStrata && cd PolyStrata && git checkout 0d73bb294 && git am <path>/0001-dh-hidden-dump.patch`, then build as described in `tools/dh_hidden_dump/README.md` inside the patched tree. `TODO(owner): confirm the exact upstream commit the patch applies to and the build command.`
+   PolyStrata: https://github.com/VecSzn/PolyStrata (MIT licence). The hidden-state dump tool used here is ONE extra commit on top of upstream `main`; it is shipped in this release as `patches/0001-dh-hidden-dump.patch`. The node's one-command installer (`bash tools/poly_serve/install_polystrata.sh`) does the following for you. Manually: apply it to PolyStrata at upstream commit `0d73bb294` (the combination tested for this release): `git clone https://github.com/VecSzn/PolyStrata && cd PolyStrata && git checkout 0d73bb294 && git am <path>/0001-dh-hidden-dump.patch`, then build as described in `tools/dh_hidden_dump/README.md` inside the patched tree.
 4. **Build the resident encoder once** (from the node repo, linking against the built PolyStrata tree; it does not modify the PolyStrata source):
    ```bash
    bash tools/poly_serve/build_poly_serve.sh tools/poly_serve/hidden_dump_serve.cpp tools/poly_serve/poly_hidden_dump_serve <polystrata-dir>
@@ -54,10 +54,10 @@ Ask the user to confirm acceptance of the upstream terms, then place the files i
 
 | Component | Target directory | File name | Source | Shipped by this release? |
 | :--- | :--- | :--- | :--- | :---: |
-| **MedGemma 2 26B-A4B, Q4 GGUF (text model)** | `$COMFY_DIR/models/text_encoders/` | `medgemma-2-26B-A4B-it-UD-Q4_K_XL.gguf` (17.0 GB) | User obtains it under Google's HAI-DEF Terms. `TODO(owner): download URL.` | ❌ No |
+| **MedGemma 2 26B-A4B, Q4 GGUF (text model)** | `$COMFY_DIR/models/text_encoders/` | `medgemma-2-26B-A4B-it-UD-Q4_K_XL.gguf` (17.0 GB) | User obtains it under Google's HAI-DEF Terms. A community GGUF conversion with this exact file name (17,010,980,672 bytes) is listed at https://huggingface.co/unsloth/medgemma-2-26B-A4B-it-GGUF (licence tag: health-ai-developer-foundations). Read and accept Google's terms before use. | ❌ No |
 | **Entry / projection layer (`W_out`, `W_in`)** | `$COMFY_DIR/models/text_encoders/` | `medgemma2_proccoral_fullmed_v2.pt` | This release. Download: https://huggingface.co/pottokao/DHD-MedImage/resolve/main/medgemma2_proccoral_fullmed_v2.pt | ✅ Yes |
 | **Merged 8-step medical DiT, mxfp8** | `$COMFY_DIR/models/diffusion_models/` | `dhd_med_v091_8step_mxfp8.safetensors` (6.48 GB, 6,481,723,294 bytes) | This release. Download: https://huggingface.co/pottokao/DHD-MedImage/resolve/main/dhd_med_v091_8step_mxfp8.safetensors | ✅ Yes |
-| **VAE** | `$COMFY_DIR/models/vae/` | `ae.safetensors` (FLUX / Z-Image 16-channel VAE) | `TODO(owner): download URL.` | ❌ No |
+| **VAE** | `$COMFY_DIR/models/vae/` | `ae.safetensors` (FLUX / Z-Image 16-channel VAE) | https://huggingface.co/Comfy-Org/Z-Image-Turbo/resolve/main/split_files/vae/ae.safetensors (335 MB, Apache-2.0) | ❌ No |
 
 Verify the DiT file:
 ```bash
