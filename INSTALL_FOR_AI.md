@@ -20,7 +20,7 @@ python3 --version
 ```
 **Tested configuration (the only one measured)**:
 - **GPU**: one NVIDIA RTX 5070 Ti 16 GB (RTX 50-series, sm_120). Peak use was 15.3 of 16.3 GB at `768×768`. Cards with less than 16 GB are untested.
-- **System RAM**: the 2,910 MoE experts that are not on the GPU are held in system RAM. `TODO(owner): state the minimum / recommended system RAM (not measured).`
+- **System RAM**: the 2,910 MoE experts that are not on the GPU are held in system RAM. Measured on the test machine: the text-model server used about 11.5 GB of RAM (most of it pinned) and ComfyUI about 9 GB, about 20 GB together. Recommendation from that one machine: 32 GB minimum (not tested on such a machine), 64 GB recommended so the model files stay in the file cache. Keep the model files on a fast local disk: from a slow network or USB disk the FIRST image took about 5.5 minutes in our test (it looks hung but is loading); later images are unaffected.
 - **Disk**: about 24 GB for the two largest files (MedGemma 2 Q4 GGUF 17.0 GB + mxfp8 DiT 6.48 GB), plus the VAE and the entry-layer file.
 - **OS**: tested on Linux only. Windows / WSL2 untested.
 - **ComfyUI**: a version with `comfy_kitchen` mxfp8 support (tested: ComfyUI 0.41.0). Older GPU architectures without mxfp8 support are untested.

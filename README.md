@@ -205,6 +205,8 @@ With 1,024 experts on the GPU the whole-card peak was 15.6 GB (~0.7 GB margin). 
 - The resident text model runs as a separate process that ComfyUI's memory manager does not see. If you add other large models or raise the resolution, ComfyUI will not ask it to give up VRAM and you may run out of memory; lower `gpu_experts` or switch to one-shot mode.
 - mxfp8 needs a ComfyUI with `comfy_kitchen` mxfp8 support; behaviour on older GPU architectures without it is untested.
 
+> **Verified from a fresh install.** A clean install made with the node's one-command installer reproduced the same images pixel for pixel, and the second-image time above (2.6 s in that run). **System RAM:** about 20 GB in use (text-model server ≈ 11.5 GB, mostly pinned; ComfyUI ≈ 9 GB); 32 GB minimum (untested), 64 GB recommended. **First-image time depends on the disk:** the 8–12 s above assumes model files on a fast local disk and already cached; from a slow network/USB disk the first image took about 5.5 minutes in our test. VRAM figures are in units of 1000 MiB (15.3 means 15,271 MiB).
+
 ### ⚠️ Known limitations and items not covered (Out-of-Scope / Not Guaranteed in v0.91)
 1. **Unsupported lesions and styles**:
    - **Right pleural effusion**: the model draws an elevated right hemidiaphragm instead of a meniscus (blind read 1/8).
