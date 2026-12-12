@@ -33,9 +33,9 @@ python3 --version
 2. **Install `ComfyUI-DualHeadDragon`, branch `med-v091`** into `$COMFY_DIR/custom_nodes/`. The branch is not yet merged into the repository's main branch.
    ```bash
    cd "$COMFY_DIR/custom_nodes"
-   git clone -b med-v091 https://github.com/pottokao-dotcom/ComfyUI-DualHeadDragon ComfyUI-DualHeadDragon
+   git clone -b med-v091 https://github.com/pottokao-dotcom/ComfyUI-DualHead-Dragon ComfyUI-DualHeadDragon
    ```
-   `TODO(owner): push the med-v091 branch to GitHub (it was local and unpushed when this guide was written) and confirm the clone command works.`
+   The branch is public: `git clone -b med-v091 https://github.com/pottokao-dotcom/ComfyUI-DualHead-Dragon`. Then run `bash tools/poly_serve/install_polystrata.sh` inside the node folder (see `docs/MEDGEMMA2.md` there).
    The branch has no requirements file; it uses the Python packages ComfyUI already installs (torch, numpy, safetensors). `TODO(owner): confirm on a clean ComfyUI install.`
 3. **PolyStrata**: the encode node needs a built PolyStrata `dh-hidden-dump` tree and its `poly_tok` tokenizer tool.
    PolyStrata: https://github.com/VecSzn/PolyStrata (MIT licence). The hidden-state dump tool used here is ONE extra commit on top of upstream `main`; it is shipped in this release as `patches/0001-dh-hidden-dump.patch`. Apply it to PolyStrata at upstream commit `0d73bb294` (the combination tested for this release): `git clone https://github.com/VecSzn/PolyStrata && cd PolyStrata && git checkout 0d73bb294 && git am <path>/0001-dh-hidden-dump.patch`, then build as described in `tools/dh_hidden_dump/README.md` inside the patched tree. `TODO(owner): confirm the exact upstream commit the patch applies to and the build command.`
